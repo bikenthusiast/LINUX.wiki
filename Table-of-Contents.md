@@ -4,11 +4,11 @@ My guide to the adventures of LINUX beholds to the user. I am trying to get my h
 
 # 
 
-### Hardware, system Internals
-### Terminal Shortcuts
-### Shell Scripting
-### File System & Links
-### Large Scale Systems
+### Hardware, system Internals -
+### Terminal Shortcuts - 
+### Shell Scripting -
+### File System & Links -
+### Large Scale Systems 
 ### Debugging & Troubleshooting
 https://www.redhat.com/en/blog/linking-linux-explained
 
