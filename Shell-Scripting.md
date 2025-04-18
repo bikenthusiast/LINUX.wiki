@@ -1,4 +1,4 @@
-[ShortCuts](https://github.com/0nn0/terminal-mac-cheatsheet.git)
+``[ShortCuts](https://github.com/0nn0/terminal-mac-cheatsheet.git)
 
 _Letters are shown capitalized for readability only._  _Capslock should be off._
 
