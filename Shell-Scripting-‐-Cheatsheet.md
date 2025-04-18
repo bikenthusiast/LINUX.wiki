@@ -138,3 +138,4 @@ _Letters are shown capitalized for readability only._  _Capslock should be off._
 | whatis [command] | Gives a one-line description of [command] |
 | apropos [search-pattern] | Searches for command with keywords in description |
 
+[Apple Terminal Guide](https://support.apple.com/en-il/guide/terminal/welcome/2.14/mac)
