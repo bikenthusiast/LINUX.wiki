@@ -9,7 +9,7 @@ My guide to the adventures of LINUX beholds to the user. I am trying to get my h
 ### Shell Scripting -
 ### File System & Links -
 ### Large Scale Systems 
-### Debugging & Troubleshooting
-https://www.cyberciti.biz/tips/debugging-shell-script.html
-https://www.redhat.com/en/blog/linking-linux-explained
+### Debugging & Troubleshooting -
+https://www.cyberciti.biz/tips/debugging-shell-script.html -
+https://www.redhat.com/en/blog/linking-linux-explained -
 
