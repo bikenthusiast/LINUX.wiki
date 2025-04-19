@@ -13,6 +13,10 @@ Ablauf Bootvorgang:
 
 ## [Bootloader](https://en.wikipedia.org/wiki/Bootloader)
 
+## System Calls
+The kernel provides basic services for all other parts of the operating system, typically including memory management, process management, file management and I/O (input/output) management (i.e., accessing the peripheral devices). These services are requested by other parts of the operating system or by application programs through a specified set of program interfaces referred to as [System Calls](https://en.wikipedia.org/wiki/System_call).
+
+
 additional sources
 
 [How to Geek: Linux ](https://www.howtogeek.com/category/linux/)
