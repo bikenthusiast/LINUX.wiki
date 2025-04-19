@@ -8,7 +8,7 @@ Der Kernel ist ein Betriebssystemkern und darf nicht als das eigentliche [Betrie
 
 ![Kernel Tasks Overview](https://upload.wikimedia.org/wikipedia/commons/4/46/Linux_Kernel_Struktur.svg)
 
-Ablauf Bootvorgang:
+Ablauf [Booting](https://en.wikipedia.org/wiki/Booting):
 ![Ablauf des Bootvorganges](https://upload.wikimedia.org/wikipedia/commons/5/52/Linux-bootvorgang.svg)
 
 ## [Bootloader](https://en.wikipedia.org/wiki/Bootloader)
