@@ -58,3 +58,7 @@ DVR-Protokolle werden als interne oder interior Routing Protokolle bezeichnet, d
 ### Fehlerbehandlung und Flussteuerung / Error and Flow Control (TCP)
 Als verbindungsorientiertes Protokoll ist TCP für den Verbindungsaufbau und Verbindungsabbau zwischen zwei Stationen einer Ende-zu-Ende-Kommunikation zuständig. Obwohl es sich eher um eine virtuelle Verbindung handelt, stehen Sender und Empfänger während der Verbindungständig in Kontakt zueinander. Der Empfänger bestätigt dem Sender jedes empfangene Datenpaket. Trifft keine Bestätigung beim Absender ein, wird das Paket noch mal verschickt.
 
+### Anwendungsunterstützung / Application Support (TCP/UDP)
+
+### Namensauflösung / Name Resolution (DNS)
+
