@@ -1,4 +1,5 @@
 TCP: [Transmission Control Protocol/Internet Protocol](https://de.wikipedia.org/wiki/Transmission_Control_Protocol/Internet_Protocol)
+TCP Referenzmodell: [TCP Referenzmodell](https://de.wikipedia.org/wiki/Internetprotokollfamilie#TCP/IP-Referenzmodell)
 
 Aufbau eines [Ethernet](https://de.wikipedia.org/wiki/Ethernet)-[Frames](https://de.wikipedia.org/wiki/Datenframe) mit maximalen IPv4- / TCP-Daten:
 
