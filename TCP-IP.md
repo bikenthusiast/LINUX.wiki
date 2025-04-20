@@ -1,5 +1,5 @@
 TCP: [Transmission Control Protocol/Internet Protocol](https://de.wikipedia.org/wiki/Transmission_Control_Protocol/Internet_Protocol)
-TCP Referenzmodell: [TCP Referenzmodell](https://de.wikipedia.org/wiki/Internetprotokollfamilie#TCP/IP-Referenzmodell)
+
 
 Aufbau eines [Ethernet](https://de.wikipedia.org/wiki/Ethernet)-[Frames](https://de.wikipedia.org/wiki/Datenframe) mit maximalen IPv4- / TCP-Daten:
 
@@ -23,6 +23,8 @@ Aufbau eines [Ethernet](https://de.wikipedia.org/wiki/Ethernet)-[Frames](https:/
 | 7 || 1 || 6 || 6 || (4) || 2 || 20 || 20 || ≤1460 || 4 || 12
 |}
 
+
+TCP Referenzmodell: [TCP Referenzmodell](https://de.wikipedia.org/wiki/Internetprotokollfamilie#TCP/IP-Referenzmodell)
 ## Aufgaben und Funktionen von TCP/IP
 Die zentrale Aufgabe von TCP/IP ist dafür Sorgen zu tragen, dass Datenpakete innerhalb eines dezentralen Netzwerks beim Empfänger ankommen. Dafür stellt TCP/IP die folgenden zentralen Funktionen bereit.
 
