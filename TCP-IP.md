@@ -84,10 +84,72 @@ Reset|RST|Ist ein Abbruch der TCP-Verbindung notwendig, wird das RST-Flag gesetz
 Synronication| SYN|Das SYN-Flag wird gesetzt, wenn zwischen Sender und Empfänger eine Verbindung aufgebaut werden soll.
 Final-Flag|FIN|Sind zwischen zwei Stationen alle Daten übertragen, senden beide Stationen ein TCP-Paket mit gesetztem FIN-Flag. Danach gilt die TCP-Verbindung als beendet.
 
-
-
-
 ### Anwendungsunterstützung / Application Support (TCP/UDP)
 
-### Namensauflösung / Name Resolution (DNS)
+Ähnlich wie Rechner mit IP-Adressen in Netzwerken adressiert werden, bedarf es einer Unterscheidung der Kommunikationsverbindungen zwischen spezifischen Anwendungen, die gemeinsam auf einem Rechner laufen. TCP- und UDP-Ports (Nummern) bilden eine Software-Abstraktion, um spezifische Anwendungen und deren Kommunikationsverbindungen voneinander unterscheiden zu können.
+
+### Namensauflösung / Name Resolution ([DNS](https://www.elektronik-kompendium.de/sites/net/0901141.htm))
+
+Deshalb werden statt IP-Adressen eher Namen zur Adressierung auf der Anwendungsebene verwendet. Das Domain Name System, kurz DNS, ist ein System zur Auflösung von Computernamen in IP-Adressen und umgekehrt. Man bezeichnet das als Namensauflösung. 
+
+## Beim Besuchen einer Website wird folgendes Prozedere durchlaufen:
+[Freecode DNS](https://www.freecodecamp.org/news/what-happens-when-you-visit-a-website/)
+
+| Scheme | Authority | path to resource | parameters | anchor |
+| ---    | ---       |---               |      ---   |  ---   |
+|https://|www.exampleurl.com:443/ |path/to/file.html?|key=value1&key=value2|#somepartofthedocument|
+
+* **Scheme**: The first part of an URL indicates the protocol that should be used to retrieve the resource. Websites use the HTTP and the HTTPS protocol, but we’ll see more details about this later. The `:` after the scheme is what separates it from the next part of the URL.
+
+* **Authority: This part is composed by the domain name and the port number separated by a colon. The port is only mandatory when the standard ports of the HTTP protocol (_80 for HTTP and 443 for HTTPS_) are not being used by the web server. The `//` before the domain name indicates the beginning of the authority.
+
+* **Path to resource: This is the abstract or physical path to the resource in the web server.
+
+* **Parameters: A set of key/value pairs that add extra options to apply to the returning the requested resource. They are separated by a `&` and each web server has its own way to handle parameters. This section starts with `?`
+
+* **Anchor: This section, if present, starts by a `#` and is handled by the browser to display a specific part of the returned document. For example, it can point to a specific section in a HTML document.
+
+
+The [Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) (DNS) is what puts together domain names and IP addresses.
+
+Lookupn
+
+browser cache --> OS cache --> DNS resolver --> Root DNS Server
+
+DNS resolver:  internet provider’s DNS
+
+The Root DNS server is a system that actually drives the entire internet. It is composed of thirteen servers distributed across the planet. It returns the query from the resolver with the relevant Top Level Domain server for the requested domain name.
+ DNS resolver will cache the IP of that **Top Level Domain server** so it doesn’t have to ask the Root DNS server again for it.
+
+The [Top Level Domain](https://en.wikipedia.org/wiki/Top-level_domain) (TLD) server stores the IP addresses of the authoritative name servers for the domain that the user is looking for. The TLD returns the authoritative name servers for the requested domain. **Authoritative Nameserver**: This server contains the DNS records that maps domain names to IP addresses. There is more than one name server attached to any domain. If the IP address is available, the authoritative nameserver responds to the DNS resolver query with the domain name’s IP address. If not available it will respond with an error. Then, the DNS resolver stores the IP and sends it back to the client’s browser.
+
+
+### HTTP Request/Response
+
+There are two types of HTTP messages:
+
+* Requests, sent by the client to the server to trigger an action.
+
+* Responses, sent from the server to the client as an answer to the previous request.
+
+Messages are plain text documents, structured in a precise way determined by the communication protocol, in this case, HTTP.
+
+The three parts included in a **HTTP request** are:
+
+1. Request line: Includes the request method, which is a verb defining the action to perform. In the case we are covering in this blogpost, the browser will make a GET request to fetch a page from the server. The request line will also include the resource location, in this case an URL, and the protocol version being used.
+
+2. Request header: A set of key value pairs. Two of them are mandatory. Host indicates the domain name to target, and Connection which is always set to close unless it must be kept open. The request header always ends with a blank line.
+
+3. Request body: Is an optional field that allows sending data over the server.
+
+The server will reply to the request with an HTTP response. Responses include information about the request status and may include the requested resource or data.
+
+**HTTP responses** are structured in the following parts:
+
+1. Status line: Includes the used protocol version, a status code and a status text, with a human readable description of the status code.
+
+2. Headers: A set of key-value pairs that can either be general headers, applying to the whole message; response headers, giving additional information about the server status; or representation headers, describing the format and encoding for the message data if present.
+
+3. Body: Contains the requested data or resource. If no data or resource is expected by the client, the response usually won’t include a body.
+
 
