@@ -311,4 +311,22 @@ Your system may have some more directories we haven’t mentioned above. In the 
 
 
 [Hard/Soft Links :](https://www.redhat.com/en/blog/linking-linux-explained)
+* Hard links: The link is between the filename and the actual data stored on the filesystem.
 
+Create additional hard link:
+
+`ln (original file path) (new file path)`
+
+When changes are made to one filename, the other reflects those changes. The permissions, link count, ownership, timestamps, and file content are the exact same. If the original file is deleted, the data still exists under the secondary hard link. The data is only removed from your drive when all links to the data have been removed.
+
+`ls -li filepath1 filepath2`
+
+Shared inode number is the same? same content of files.
+
+Im Allgemeinen spricht man von Hardlinks, wenn mehrere Einträge auf denselben Inode oder File Record verweisen, dessen Nummer eine Datei oder ein Verzeichnis dateisystemintern identifiziert. Mehrere Hardlinks auf denselben Inode oder File Record sind gleichwertig und können in beliebiger Reihenfolge umbenannt oder gelöscht werden. (Beim Löschen wird überprüft, ob gerade der letzte verbleibende Hardlink gelöscht wird; die eigentliche Datei wird erst dann gelöscht.) Abgesehen von den Verzeichniseinträgen für das aktuelle und das übergeordnete Verzeichnis („.“ und „..“) verweisen Hardlinks fast immer auf Dateien. Hard links do not link paths on different [volumes](https://en.wikipedia.org/wiki/Volume_(computing)) or [file systems](https://en.wikipedia.org/wiki/File_system),
+
+Jeder Verzeichniseintrag besteht aus dem [Dateinamen](https://de.wikipedia.org/wiki/Dateiname) und der zugeordneten Inode-Nummer. Zu jedem [Inode](https://de.wikipedia.org/wiki/Inode) kann es nahezu beliebig viele Dateipfade (Verzeichniseinträge) geben, also auch unterschiedliche Namen für dieselbe Datei.
+
+* Soft Links
+
+A symbolic link contains a text string that is automatically interpreted and followed by the operating system as a path to another file or directory. This other file or directory is called the "target". The symbolic link is a second file that exists independently of its target. If a symbolic link is deleted, its target remains unaffected. If a symbolic link points to a target, and sometime later that target is moved, renamed or deleted, the symbolic link is not automatically updated or deleted, but continues to exist and still points to the old target, now a non-existing location or file. Symbolic links pointing to moved or non-existing targets are sometimes called broken, orphaned, dead, or dangling. Symbolic links may point to any file or directory irrespective of the volumes on which the link and target reside and may contain an arbitrary path that does not point to anything.
