@@ -330,3 +330,9 @@ Jeder Verzeichniseintrag besteht aus dem [Dateinamen](https://de.wikipedia.org/w
 * Soft Links
 
 A symbolic link contains a text string that is automatically interpreted and followed by the operating system as a path to another file or directory. This other file or directory is called the "target". The symbolic link is a second file that exists independently of its target. If a symbolic link is deleted, its target remains unaffected. If a symbolic link points to a target, and sometime later that target is moved, renamed or deleted, the symbolic link is not automatically updated or deleted, but continues to exist and still points to the old target, now a non-existing location or file. Symbolic links pointing to moved or non-existing targets are sometimes called broken, orphaned, dead, or dangling. Symbolic links may point to any file or directory irrespective of the volumes on which the link and target reside and may contain an arbitrary path that does not point to anything.
+
+***
+
+`INFO`
+
+Eine verbreitete Anwendung von Hardlinks ist die Erstellung von [Schnappschüssen (https://de.wikipedia.org/wiki/Schnappschuss_(Informationstechnik)). Dabei werden statt einer vollständigen Kopie aller Dateien (complete backup) nur neue oder geänderte Dateien gesichert (incremental backup) und ältere Dateien als Hardlinks auf bereits vormals gesicherte Dateien (backup set) repräsentiert. Da Hardlinks kaum Speicherplatz benötigen, wird gegenüber einer vollständigen Sicherung entsprechend signifikant wenig Speicher benötigt, trotzdem lassen sich alle Veränderungen an einem [Verzeichnisbaum](https://de.wikipedia.org/wiki/Verzeichnisstruktur) rekonstruieren.
