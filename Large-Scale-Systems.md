@@ -1,0 +1,3 @@
+Large-scale Linux systems, often found in cloud computing and data centers, require specialized tools and techniques for efficient management and monitoring. Key aspects include configuration management, automation, and monitoring of thousands of nodes.
+[Config Management](https://www.linuxjournal.com/article/3467)
+[SysAdmin Book](https://www.linuxjournal.com/sites/default/files/2018-12/SysAdmin101-Ebook.pdf)
