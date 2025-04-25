@@ -11,17 +11,21 @@ The administrator user on most Unix-like systems, including Linux, is named root
 
 ls -a
 
-What is the Unix/Linux command to remove a directory and its contents?
+* What is the Unix/Linux command to remove a directory and its contents?
 rm -rf directoryname
 
-Which command will show you free/used memory? Does free memory exist on Linux?
+* Which command will show you free/used memory? Does free memory exist on Linux?
 
 free -m 
 Due to disk caching no "free" memory on Linux. When data is read from or written to a disk, a copy of that data is stored in the disk cache (which is a portion of RAM.
 
-How to search for the string "my konfu is the best" in files of a directory recursively?
+* How to search for the string "my konfu is the best" in files of a directory recursively?
+`grep -R "my konfu is the best" ./directory/`
 
-How to connect to a remote server or what is SSH?
+
+* How to connect to a remote server or what is SSH?
+`ssh username@servername`
+
 How to get all environment variables and how can you use them?
 I get "command not found" when I run ifconfig -a. What can be wrong?
 What happens if I type TAB-TAB?
