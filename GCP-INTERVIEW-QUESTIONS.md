@@ -1,11 +1,14 @@
 https://github.com/chassing/linux-sysadmin-interview-questions
 https://www.reddit.com/r/leetcode/comments/1fv4vko/senior_systems_development_engineer_at_google/
 
-Simple Linux Questions:
+## Simple Linux Questions:
+
 * What is the name and the UID of the administrator user?
+
 The administrator user on most Unix-like systems, including Linux, is named root and has a User ID (UID) of 0. This UID is a numerical identifier that the system uses to distinguish users. The name "root" is often associated with the administrator role, but in some cases, other names like "administrator" or "admin" might also be used.
 
 * How to list all files, including hidden ones, in a directory?
+
 ls -a
 
 What is the Unix/Linux command to remove a directory and its contents?
