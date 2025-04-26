@@ -1,6 +1,95 @@
 https://github.com/chassing/linux-sysadmin-interview-questions
 https://www.reddit.com/r/leetcode/comments/1fv4vko/senior_systems_development_engineer_at_google/
 
+
+## General Questions
+
+What did you learn yesterday/this week?
+
+Talk about your preferred development/administration environment. (OS, Editor, Browsers, Tools etc.)
+
+Tell me about the last major Linux project you finished.
+
+Tell me about the biggest mistake you've made in [some recent time period] and how you would do it differently today. What did you learn from this experience?
+
+Why we must choose you?
+
+* What function does DNS play on a network?
+The Domain Namer Server resolves  a domain name (www.google.com) to obtain an IP address. DNS is used to resolve a domain name to obtain an IP address.
+
+* What is HTTP?
+HTTP stands for Hypertext Transfer Protocol. It's a protocol that defines how information is exchanged between web servers and web browsers. Essentially, it's the foundation of the World Wide Web, enabling websites to send and receive information like web pages, images, and videos.
+
+* What is an HTTP proxy and how does it work?
+An HTTP proxy is a server that acts as an intermediary between a client (like a web browser) and a web server. It forwards HTTP requests from the client to the server and sends the server's response back to the client. This allows for various functions like content filtering, IP address masking, and caching, enhancing security and performance.
+
+* Describe briefly how HTTPS works.
+As the name suggests, hypertext transfer protocol secure (HTTPS) is a more secure version or an extension of HTTP. In HTTPS, the browser and server establish a secure, encrypted connection before transferring data. It uses encryption to protect data transmitted between a web browser and a website, making it safer for sharing sensitive information like passwords and credit card details. HTTPS is a critical component for securing websites and online transactions. HTTPS URLs begin with “https://”.
+
+
+* What is SMTP? Give the basic scenario of how a mail message is delivered via SMTP.
+SMTP, or Simple Mail Transfer Protocol, is the communication protocol used for sending email messages over the internet. In essence, it's the set of rules that govern how mail servers exchange email between themselves. When you send an email, your email client uses SMTP to connect to your outgoing mail server, which then uses SMTP to route the message to the recipient's mail server. 
+
+Here's a basic scenario of how an email is delivered via SMTP:
+
+1. Sender Initiates Connection:
+The sender's email client initiates a connection to the sender's mail server using SMTP. 
+
+2. Email Transmission:
+The sender's email client sends the email message, including sender and recipient addresses, to the mail server. 
+
+3. Mail Server Identification:
+The mail server identifies the recipient's domain using the Domain Name System (DNS) to determine the recipient's mail server. 
+
+4. Routing:
+The mail server routes the email to the recipient's mail server, potentially through a chain of intermediate servers. 
+
+5. Delivery to Recipient's Server:
+The recipient's mail server receives the email. 
+
+6. Inbox Placement:
+The recipient's mail server stores the email and makes it available for the recipient to retrieve using protocols like POP or IMAP. 
+
+What is RAID? What is RAID0, RAID1, RAID5, RAID10?
+
+RAID, or Redundant Array of Independent Disks, is a storage technology that combines multiple physical disk drives into a single logical unit. RAID offers enhanced performance and fault tolerance by distributing data across multiple disks. RAID 0 (striping) increases read and write speeds but lacks redundancy. RAID 1 (mirroring) duplicates data, offering high data availability but reduced storage capacity. RAID 5 (striped parity) balances performance and fault tolerance. RAID 10 (stripe of mirrors) combines the benefits of RAID 1 and RAID 0 for both speed and redundancy. 
+
+RAID Levels Explained:
+### RAID 0 (Striping):
+Divides data into stripes and distributes them across multiple drives, improving read and write speeds but offering no redundancy. If one drive fails, the entire data set is lost. 
+
+### RAID 1 (Mirroring):
+Creates an exact copy of the data on each drive in the array. If one drive fails, the other can take over, ensuring data availability. 
+
+### RAID 5 (Striped Parity):
+Distributes data and parity information across multiple drives, offering a balance between performance and fault tolerance. It can tolerate one drive failure.
+
+### RAID 10 (Stripe of Mirrors):
+Combines RAID 1 and RAID 0 by creating a RAID 1 array of mirrors and then striping those mirrors. This provides both speed and redundancy, allowing the system to continue functioning even if multiple drives fail. 
+
+### RAID 50 (Nested RAID 5/0):
+Combines RAID 5's distributed parity with RAID 0's striping. It requires a minimum of six drives, offering improved write performance, increased data protection, and faster rebuilds compared to RAID 5. 
+
+# What is a level 0 backup? What is an incremental backup?
+A level 0 incremental backup, which copies all blocks in the data file, is used as a starting point for an incremental backup strategy.
+
+* Describe the general file system hierarchy of a Linux system.
+you can find some information via https://www.geeksforgeeks.org/linux-file-hierarchy-structure/
+
+* Which are the differences between public and private SSH keys?
+RSA (Rivest–Shamir–Adleman)  ist ein asymmetrisches Verschlüsselungsverfahren, das Public-Key-Kryptographie verwendet. Es basiert auf der mathematischen Tatsache, dass die Multiplikation zweier großer Primzahlen leicht ist, aber die Faktorisierung des Produkts dieser Primzahlen sehr schwierig. RSA wird verwendet, um Nachrichten zu verschlüsseln und digitale Signaturen zu erstellen. 
+Wie RSA funktioniert:
+
+1. Schlüsselgenerierung:
+
+RSA erfordert ein Schlüsselpaar, bestehend aus einem öffentlichen und einem privaten Schlüssel.
+
+2. Verschlüsselung:
+Der öffentliche Schlüssel wird verwendet, um die Nachricht zu verschlüsseln.
+
+3. Entschlüsselung:
+Der private Schlüssel wird verwendet, um die verschlüsselte Nachricht zu entschlüsseln.
+
 ## Simple Linux Questions:
 
 * What is the name and the UID of the administrator user?
