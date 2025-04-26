@@ -248,9 +248,21 @@ ICMP, or the Internet Control Message Protocol, is a network protocol used for e
 # Medium Linux Questions:
 What do the following commands do and how would you use them?
 
-`tee`
-`awk`
+Use 'man+ COMMAND' to find the description and Synopsis of the command.
+
+`tee`: 
+
+tee – duplicate standard input
+
+SYNOPSIS
+     `tee [-ai] [file ...]`
+
+`awk`:
+
+allows scanning of input (file or STDIN) for patterns. Useful for things like retrieving the nth column from a CSV file.
+
 `tr`
+
 `cut`
 `tac`
 `curl`
