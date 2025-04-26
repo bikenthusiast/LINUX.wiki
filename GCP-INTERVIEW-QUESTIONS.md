@@ -70,7 +70,7 @@ Combines RAID 1 and RAID 0 by creating a RAID 1 array of mirrors and then stripi
 ### RAID 50 (Nested RAID 5/0):
 Combines RAID 5's distributed parity with RAID 0's striping. It requires a minimum of six drives, offering improved write performance, increased data protection, and faster rebuilds compared to RAID 5. 
 
-# What is a level 0 backup? What is an incremental backup?
+* What is a level 0 backup? What is an incremental backup?
 A level 0 incremental backup, which copies all blocks in the data file, is used as a starting point for an incremental backup strategy.
 
 * Describe the general file system hierarchy of a Linux system.
