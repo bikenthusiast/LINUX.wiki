@@ -278,23 +278,95 @@ allows scanning of input (file or STDIN) for patterns. Useful for things like re
 `tcpdump`
 `lsof`
 
-What does an & after a command do?
+* What does an & after a command do?
+If a command is terminated by the control operator &, the shell executes the command in the background in a subshell. [...] The shell does not wait for the command to finish, and the return status is 0 (true). [...]
 
-What does & disown after a command do?
+It is listed with jobs and can be accessed using %n (where n is the job number).
 
-What is a packet filter and how does it work?
+It can be turned into a foreground job using fg, in which case it continues as if you would not have used & on it (and if it was stopped due to trying to read from standard input, it now can proceed to read from the terminal).
+
+If the shell received a SIGHUP, it also sends a SIGHUP to the process. Depending on the shell and possibly on options set for the shell, when terminating the shell it will also send a SIGHUP to the process.
+
+
+* What does & disown after a command do?
+Now disown removes the job from the shell's job list, so all the subpoints above don't apply any more (including the process being sent a SIGHUP by the shell). 
+
+* What is a packet filter and how does it work?
+
+A packet filter is a network security tool, often part of a firewall, that inspects the header of each data packet and uses that information to decide whether to allow or block the packet from passing through. It operates at the network layer (Layer 3) of the OSI model. Packet filters examine elements like source and destination IP addresses, port numbers, and protocols to determine if a packet matches a predefined set of rules.
+
+How it works:
+1. Packet Reception:
+The packet filter receives a data packet from the network.
+
+2. Header Inspection:
+It examines the packet's header, extracting information such as source and destination IP addresses, port numbers, and the transport protocol (TCP, UDP, ICMP).
+
+3. Rule Matching:
+The packet filter compares the extracted information against a set of pre-defined rules.
+
+4. Decision Making:
+Based on the rule matching, the filter makes a decision:
+Accept (allow): If the packet matches an allowed rule, it's permitted to pass through. 
+Drop (block): If the packet matches a blocked rule, it's rejected and discarded.
+
+5. Packet Forwarding/Discarding:
+The filter either forwards the accepted packet to its destination or discards the blocked packet. 
+What Is a Packet Filtering Firewall? - Palo Alto Networks
+A packet filtering firewall is a network security device that filters incoming and outgoing network packets based on a predefined ...
+
+paloaltonetworks.co.uk
+What is packet filtering? – TechTarget Definition
+Packet filtering is the process of passing or blocking data packets at a network interface by a firewall based on source and desti...
 
 What is Virtual Memory?
+Virtual memory is a memory management technique where the operating system uses secondary storage (like a hard drive or SSD) to extend the available RAM, allowing programs to run even if they require more memory than is physically available. It effectively creates a "virtual" memory space larger than the physical RAM, enabling multitasking and running larger programs. 
 
-What is swap and what is it used for?
+* What is swap and what is it used for?
 
-What is an A record, an NS record, a PTR record, a CNAME record, an MX record?
+In Linux, swap is a space on a hard drive or a special file used to extend virtual memory when physical RAM is full. It acts as an extension to RAM, allowing the system to hold inactive memory pages on disk when RAM is exhausted. This helps prevent system crashes or slowdowns when memory pressure is high. 
 
-Are there any other RRs and what are they used for?
+Swapping:
+When RAM is full, the system moves inactive memory pages (which are not currently in use) to the swap space on the hard drive. This frees up RAM for active processes. 
+
+* What is an A record, an NS record, a PTR record, a CNAME record, an MX record?
+
+A Record (Address Record):
+An A record is a fundamental DNS record that associates a domain name (like "example.com") with an IPv4 address (e.g., 192.168.1.1). This allows browsers and other applications to find the server hosting the domain.
+
+NS Record (Nameserver Record):
+An NS record lists the nameservers that are authoritative for a specific domain. These nameservers hold the DNS records for that domain, including A records and other types.
+
+PTR Record (Pointer Record):
+PTR records are the reverse of A records. While A records map a domain to an IP address, PTR records map an IP address back to a domain name. This is used for reverse DNS lookups, often for anti-spam purposes.
+
+CNAME Record (Canonical Name Record):
+A CNAME record creates an alias, or a shortcut, for a domain or subdomain. For example, a CNAME could point "www.example.com" to "example.com". 
+
+MX Record (Mail Exchange Record):
+An MX record specifies which mail servers are responsible for handling email for a domain. This information is used to route incoming emails to the correct mail server. 
+
+* Are there any other RRs and what are they used for?
+
+HINFO (Host Information): Provides information about the type of computer and operating system a host uses.
+
+IPSECKEY: Used to store IPsec key materials.
+
+KEY: A generic key record, used for various purposes. 
 
 What is a Split-Horizon DNS?
+Split-Horizon DNS is a technique where different DNS zone data is returned depending on the source IP address of the query. This allows for different DNS resolutions for internal and external users of the same domain, often used to hide internal resources from external access. 
+Here's a more detailed explanation:
 
-What is the sticky bit?
+Purpose:
+
+Split-Horizon DNS provides distinct DNS responses to different network users, enabling security and privacy. 
+Internal vs. External:
+Internal network users might receive records pointing to private IP addresses, while external users (like those on the public internet) receive records pointing to external, public IP addresses. 
+
+* What is the sticky bit?
+The sticky bit is a special permission flag in Unix-like systems that, when applied to a directory, restricts file deletion or renaming within that directory to the file's owner, the directory's owner, or the root user. It essentially prevents anyone else from deleting files they don't own, even if they have write permissions to the directory. 
+
 
 What does the immutable bit do to a file?
 
@@ -339,9 +411,37 @@ Explain what echo "1" > /proc/sys/net/ipv4/ip_forward does.
 Describe briefly the steps you need to take in order to create and install a valid certificate for the site https://foo.example.com/.
 Can you have several HTTPS virtual hosts sharing the same IP?
 
-What is a wildcard certificate?
+* What is a wildcard certificate?
+
+A wildcard certificate is an SSL/TLS certificate that can secure a main domain and an unlimited number of its subdomains using a single certificate. This means you can protect multiple subdomains like www.example.com, blog.example.com, and shop.example.com with just one certificate instead of needing separate certificates for each. 
 
 Which Linux file types do you know?
+Linux files are categorized into three main types: regular files, directories, and special files. Regular files are the most common, containing text, data, or executable instructions. Directories are file types used to store other files and directories, organizing the file system hierarchically. Special files represent hardware devices or other system resources. 
+Here's a more detailed look:
+
+_Regular Files:_
+These are the standard files you're most likely to encounter, containing data, documents, scripts, or executable programs. They are represented by a "-" in the long listing format (ls -l). 
+
+Long List Format `-`
+
+_Directories:_
+While also considered a file type, directories are used to organize other files and directories within the file system. They are represented by a "d" in the long listing format. 
+
+Long List Format `d`
+
+_Special Files:_
+This category includes device files, symbolic links, pipes, and sockets. 
+Device Files: These represent hardware devices, such as hard drives, keyboards, or printers, allowing the system to interact with them. 
+Block Device Files: Handle data in blocks, like hard drives. 
+Character Device Files: Handle data one character at a time, like keyboards and mice. 
+
+Long List Format `-`
+
+Block file(`b`)
+Character device file(`c`)
+Named pipe file or just a pipe file(`p`)
+Symbolic link file(`l`)
+Socket file(`s`)
 
 What is the difference between a process and a thread? And parent and child processes after a fork system call?
 
