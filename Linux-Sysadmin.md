@@ -103,3 +103,42 @@ This document provides an in-depth explanation of the core memory management mec
 🧪 Example:
 ```bash
 sysctl vm.swappiness
+
+# 🧠 Linux Process Management – Detailed Overview
+
+Linux process management governs the creation, scheduling, execution, communication, and termination of processes. This table provides a detailed explanation of the key components involved in process management on a Linux system.
+
+---
+
+## 📋 Summary Table – Detailed View
+
+| Feature               | Description |
+|------------------------|-------------|
+| **Process Creation**   | Processes are created using system calls like `fork()`, `vfork()`, and `clone()`. A new process gets its own PID and inherits most of the parent's attributes. Executables are loaded using `exec()` family of functions. |
+| **Process Lifecycle**  | A process moves through states: **Running (R)**, **Sleeping (S)**, **Stopped (T)**, **Zombie (Z)**, and **Uninterruptible Sleep (D)**. The kernel tracks these states and transitions based on system events and signals. |
+| **Scheduling**         | Linux uses the **Completely Fair Scheduler (CFS)** by default to allocate CPU time fairly. Priorities can be adjusted using **nice** values or set for real-time tasks using `SCHED_FIFO`, `SCHED_RR`. |
+| **Signals**            | Signals are software interrupts used to notify or control processes. Common ones include `SIGKILL`, `SIGTERM`, `SIGINT`, `SIGCHLD`. They can be caught, ignored, or handled by processes (except `SIGKILL` and `SIGSTOP`). |
+| **Interprocess Communication (IPC)** | IPC mechanisms allow processes to share data or synchronize: Pipes (`|`, `pipe()`), Shared Memory (`mmap()`, `shmget()`), Message Queues, Semaphores, and Sockets. |
+| **Process Hierarchy**  | Processes are organized into a tree, with each process having a **parent** (`PPID`) and potentially multiple **children**. The root is typically `init` or `systemd` (PID 1). |
+| **Zombie & Orphan Processes** | A **zombie** process has terminated but hasn't been `wait()`-ed on by its parent. An **orphan** process has a dead parent and is adopted by `init`/`systemd`. |
+| **Process Groups & Sessions** | Groups and sessions are used for job control. A **process group** is a set of processes that can receive signals as a unit. A **session** contains one or more process groups and is tied to a terminal. |
+| **Thread Management**  | Linux threads are implemented as lightweight processes using the `clone()` system call. Threads share memory but can execute independently. POSIX threads (`pthread`) are commonly used in multithreaded programs. |
+| **/proc Filesystem**   | The kernel exposes process info under `/proc/[pid]/`, including memory usage, open files, CPU stats, and environment variables. It's used heavily for monitoring and debugging. |
+
+---
+
+## 🔍 Detailed Descriptions
+
+### ✅ Process Creation
+
+- **fork()**: Duplicates the parent process. Child receives a new PID.
+- **exec()**: Replaces the current process image with a new program.
+- **clone()**: Allows fine-grained control over what is shared (used for threads).
+- **vfork()**: Like `fork()` but optimized for `exec()` immediately after.
+
+**Example in C**:
+```c
+pid_t pid = fork();
+if (pid == 0) {
+    execlp("ls", "ls", NULL); // Replaces child process with 'ls'
+}
