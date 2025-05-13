@@ -39,4 +39,67 @@ Writing scripts and automating tasks to improve efficiency and reduce manual eff
 * Virtualization: Managing virtual machines and virtualized environments. 
 * Cloud Services: Managing and integrating Linux systems with cloud services. 
 * Disaster Recovery: Developing and implementing disaster recovery plans to ensure business continuity. 
-* Collaboration: Collaborating with other IT professionals, such as network engineers, developers, and database administrators, to ensure system stability and performance. 
+* Collaboration: Collaborating with other IT professionals, such as network engineers, developers, and database administrators, to ensure system stability and performance.
+
+# 🧠 Linux Memory Management Mechanisms – Detailed Overview
+
+This document provides an in-depth explanation of the core memory management mechanisms in Unix/Linux systems.
+
+---
+
+## 📋 Summary Table
+
+| Mechanism       | Description | Purpose | Tools / APIs |
+|----------------|-------------|---------|--------------|
+| **Virtual Memory** | Abstracts physical memory into per-process address spaces. Managed by the kernel and MMU using page tables. | Provides process isolation, memory protection, and simplifies memory allocation. | `cat /proc/[pid]/maps`, `/proc/[pid]/smaps`, MMU, page tables |
+| **Paging** | Splits memory into fixed-size blocks (usually 4 KB). Virtual pages are mapped to physical frames. | Enables memory protection, efficient allocation, lazy loading, and swapping. | `vmstat`, TLB, multi-level page tables |
+| **Swap** | Disk space used to temporarily store RAM contents when memory pressure is high. | Prevents OOM errors and allows more processes to run. | `swapon`, `free`, `vmstat`, `/proc/swaps` |
+| **mmap()** | Maps files or anonymous memory into a process’s virtual address space. | Efficient file I/O, shared memory between processes, large memory mapping. | `mmap()`, `munmap()`, `/proc/[pid]/maps` |
+| **Copy-On-Write (COW)** | When a process forks, memory is shared until either process writes to it. | Reduces memory duplication; speeds up `fork()` system calls. | `fork()`, `vfork()`, TLB entries, page flags |
+| **Slab Allocator** | Kernel memory allocator that preallocates and caches small memory objects. | Efficient memory allocation in the kernel for objects like inodes or sockets. | `slabtop`, `kmalloc()`, `slabinfo` |
+| **NUMA** | In NUMA architectures, memory access times vary by CPU node. Linux tries to allocate memory from the nearest node. | Improves performance on multi-CPU systems by reducing memory latency. | `numactl`, `lscpu`, `numa_alloc_onnode()`, `numa_policy` |
+
+---
+
+## 📚 Detailed Explanations
+
+### 1. **Virtual Memory**
+- Each process believes it has access to a large, contiguous memory space.
+- The kernel uses **page tables** to map this virtual memory to **physical memory**.
+- Divides memory into **user space** and **kernel space**.
+- Supports:
+  - Address space isolation
+  - Demand paging
+  - Memory-mapped files
+  - Shared memory
+
+✅ **Benefits**:
+- Process protection
+- Easier development (no need to manage physical memory)
+- Enables features like `mmap()`, `fork()`, and swapping
+
+---
+
+### 2. **Paging**
+- Memory is broken into fixed-size **pages** (commonly 4 KB).
+- Pages are mapped using **multi-level page tables** (e.g., PGD, PUD, PMD, PTE on x86_64).
+- The MMU (Memory Management Unit) translates virtual to physical addresses.
+- On page faults:
+  - Kernel loads the page from disk or allocates a new one.
+- Linux uses **demand paging**: pages are only loaded when accessed.
+
+🛠 Tools:
+- `cat /proc/[pid]/maps`
+- `vmstat`
+- `/proc/[pid]/pagemap`
+
+---
+
+### 3. **Swap**
+- Swap space is used when physical memory is full.
+- Kernel moves inactive pages to disk to free RAM.
+- Controlled by `swappiness` (range: 0–100), which affects how aggressively swap is used.
+
+🧪 Example:
+```bash
+sysctl vm.swappiness
