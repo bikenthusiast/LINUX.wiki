@@ -100,11 +100,7 @@ This document provides an in-depth explanation of the core memory management mec
 - Kernel moves inactive pages to disk to free RAM.
 - Controlled by `swappiness` (range: 0–100), which affects how aggressively swap is used.
 
-🧪 Example:
-```bash
-sysctl vm.swappiness
-
-# 🧠 Linux Process Management – Detailed Overview
+# Linux Process Management – Detailed Overview
 
 Linux process management governs the creation, scheduling, execution, communication, and termination of processes. This table provides a detailed explanation of the key components involved in process management on a Linux system.
 
