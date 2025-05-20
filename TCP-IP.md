@@ -151,31 +151,71 @@ The server will reply to the request with an HTTP response. Responses include in
 2. Headers: A set of key-value pairs that can either be general headers, applying to the whole message; response headers, giving additional information about the server status; or representation headers, describing the format and encoding for the message data if present.
 
 3. Body: Contains the requested data or resource. If no data or resource is expected by the client, the response usually won’t include a body.
-
+# Detailed Overview of the ISO/OSI Layer Model
 
 ## [OSI model](https://en.wikipedia.org/wiki/OSI_model)
 
-Layer | Protocol data unit (PDU) | Function[26]
----- | ---- | ----
-7, Application | Data | High-level protocols such as for resource sharing or remote file access, e.g. HTTP.
-6, Presentation| Data | Translation of data between a networking service and an application; including character encoding, data compression and encryption/decryption
-5 ,Session | Data| Managing communication sessions, i.e., continuous exchange of information in the form of multiple back-and-forth transmissions between two nodes
-4 ,Transport | Segment | Reliable transmission of data segments between points on a network, including segmentation, acknowledgement and multiplexing
-3 ,Network | Packet, Datagram[27] | Structuring and managing a multi-node network, including addressing, routing and traffic control
-2 ,Data link | Frame | Transmission of data frames between two nodes connected by a physical layer
-1 ,Physical | Bit, Symbol | Transmission and reception of raw bit streams over a physical medium
+### Introduction
+The ISO/OSI (International Organization for Standardization / Open Systems Interconnection) model is a conceptual framework that standardizes the functions of a telecommunication or computing system into seven distinct abstraction layers. This model helps in understanding and designing network protocols and services.
 
+### The Seven Layers of the OSI Model:
 
-Layer	[Protocol data unit](https://en.wikipedia.org/wiki/Protocol_data_unit) (PDU)	Function[[26]](https://en.wikipedia.org/wiki/OSI_model#cite_note-26)
-Host
-layers	7	[Application](https://en.wikipedia.org/wiki/Application_layer)	[Data](https://en.wikipedia.org/wiki/Data_(computing))	High-level protocols such as for resource sharing or remote file access, e.g. [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol).
-6	[Presentation](https://en.wikipedia.org/wiki/Presentation_layer)	Translation of data between a networking service and an application; including [character encoding](https://en.wikipedia.org/wiki/Character_encoding), [data compression](https://en.wikipedia.org/wiki/Data_compression) and [encryption/decryption](https://en.wikipedia.org/wiki/Encryption)
-5	[Session](https://en.wikipedia.org/wiki/Session_layer)	Managing communication [sessions](https://en.wikipedia.org/wiki/Session_(computer_science)), i.e., continuous exchange of information in the form of multiple back-and-forth transmissions between two nodes
-4	[Transport](https://en.wikipedia.org/wiki/Transport_layer)	[Segment](https://en.wikipedia.org/wiki/Packet_segmentation)	Reliable transmission of data segments between points on a network, including [segmentation](https://en.wikipedia.org/wiki/Packet_segmentation), [acknowledgement](https://en.wikipedia.org/wiki/Acknowledgement_(data_networks)) and [multiplexing](https://en.wikipedia.org/wiki/Multiplexing)
-Media
-layers	3	[Network](https://en.wikipedia.org/wiki/Network_layer)	[Packet](https://en.wikipedia.org/wiki/Network_packet), [Datagram](https://en.wikipedia.org/wiki/Datagram)[[27]](https://en.wikipedia.org/wiki/OSI_model#cite_note-27)	Structuring and managing a multi-node network, including [addressing](https://en.wikipedia.org/wiki/Address_space), [routing](https://en.wikipedia.org/wiki/Routing) and [traffic control](https://en.wikipedia.org/wiki/Network_traffic_control)
-2	[Data link](https://en.wikipedia.org/wiki/Data_link_layer)	[Frame](https://en.wikipedia.org/wiki/Frame_(networking))	Transmission of data frames between two nodes connected by a physical layer
-1	[Physical](https://en.wikipedia.org/wiki/Physical_layer)	[Bit](https://en.wikipedia.org/wiki/Bit), [Symbol](https://en.wikipedia.org/wiki/Symbol_rate#Symbols)	Transmission and reception of raw bit streams over a physical medium
+### Layer 7: Application Layer
+- Closest to the end-user.
+- Provides network services directly to user applications.
+- Examples: HTTP, FTP, SMTP, DNS.
+- Functions: Resource sharing, remote file access, network management.
+
+### Layer 6: Presentation Layer
+- Translates data between the application and the network.
+- Ensures data is in a usable format and handles encryption and compression.
+- Examples: JPEG, MPEG, SSL/TLS.
+- Functions: Data translation, encryption/decryption, data compression.
+
+### Layer 5: Session Layer
+- Manages sessions between applications.
+- Responsible for establishing, managing, and terminating connections.
+- Examples: NetBIOS, PPTP, RPC.
+- Functions: Dialog control, session establishment and synchronization.
+
+### Layer 4: Transport Layer
+- Provides reliable data transfer.
+- Ensures complete data transfer with error correction and flow control.
+- Examples: TCP, UDP.
+- Functions: Segmentation, acknowledgment, error detection and correction.
+
+### Layer 3: Network Layer
+- Determines the best physical path for data.
+- Responsible for logical addressing and routing.
+- Examples: IP, ICMP, IGMP.
+- Functions: Routing, addressing, packet forwarding.
+
+### Layer 2: Data Link Layer
+- Provides node-to-node data transfer.
+- Detects and possibly corrects errors that may occur in the Physical layer.
+- Examples: Ethernet, PPP, MAC, ARP.
+- Functions: Framing, error detection, flow control.
+
+### Layer 1: Physical Layer
+- Transmits raw bitstream over the physical medium.
+- Deals with hardware aspects like cables, switches, and voltage levels.
+- Examples: Ethernet cables, fiber optics, radio frequencies.
+- Functions: Bit transmission, signaling, physical topology.
+
+## Summary Table
+
+| Layer | Name         | Function                                  |
+|-------|--------------|-------------------------------------------|
+| 7     | Application  | User interface, network services          |
+| 6     | Presentation | Data representation, encryption, compression |
+| 5     | Session      | Connection control, session management    |
+| 4     | Transport    | Reliable transmission, flow control, error handling |
+| 3     | Network      | Routing, logical addressing               |
+| 2     | Data Link    | Physical addressing, error detection      |
+| 1     | Physical     | Bit transmission, electrical signals      |
+
+## Conclusion
+The OSI model is essential for understanding how different networking protocols interact and function. By dividing communication into seven layers, it provides a clear abstraction for both hardware and software development in networking.
 
 # [Secure Shell: SSH](https://de.wikipedia.org/wiki/Secure_Shell)
 
